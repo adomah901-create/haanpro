@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAAN Professional — lokacija</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#23272c; }
+  #map { width:100%; height:100%; }
+  .leaflet-container { font-family: 'Barlow', system-ui, sans-serif; background:#2c3137; }
+  .haan-pop .leaflet-popup-content-wrapper { background:#22315d; color:#fff; border-radius:8px; box-shadow:0 8px 26px rgba(0,0,0,.45); }
+  .haan-pop .leaflet-popup-content { margin:12px 15px; font-size:13px; line-height:1.5; }
+  .haan-pop .leaflet-popup-tip { background:#22315d; }
+  .haan-pop b { font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:15px; letter-spacing:.4px; text-transform:uppercase; }
+  .haan-pop a { color:#9dbaf0; }
+  .haan-label { background:#c23b3b; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12px; letter-spacing:.5px; text-transform:uppercase; padding:4px 9px; border-radius:4px; white-space:nowrap; box-shadow:0 3px 10px rgba(0,0,0,.4); }
+  #directions { position:absolute; left:12px; bottom:12px; z-index:1000; display:inline-flex; align-items:center; gap:8px; background:#22315d; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; letter-spacing:.6px; text-transform:uppercase; padding:11px 16px; border-radius:6px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  #directions:hover { background:#2c3f78; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<a id="directions" href="https://www.google.com/maps/search/?api=1&query=HAAN+Professional+Ul.+Bosanskih+kraljeva+bb+Gra%C4%8Danica" target="_blank" rel="noopener">📍 Otvori na Google mapama</a>
+<script>
+  // Ul. Bosanskih kraljeva, Gračanica, BiH
+  var shop = [44.70185, 18.30475];
+  var map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView(shop, 16);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(map);
+
+  var pin = L.divIcon({
+    className: '',
+    html: '<div style="position:relative;width:34px;height:44px;">' +
+          '<svg width="34" height="44" viewBox="0 0 34 44" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M17 0C7.6 0 0 7.6 0 17c0 12 17 27 17 27s17-15 17-27C34 7.6 26.4 0 17 0z" fill="#c23b3b"/>' +
+          '<circle cx="17" cy="17" r="8" fill="#fff"/>' +
+          '<circle cx="17" cy="17" r="4" fill="#22315d"/></svg></div>',
+    iconSize: [34, 44],
+    iconAnchor: [17, 44],
+    popupAnchor: [0, -40]
+  });
+
+  L.marker(shop, { icon: pin }).addTo(map)
+    .bindPopup('<b>HAAN Professional</b><br>Ul. Bosanskih kraljeva bb<br>75320 Gračanica, BiH<br><a href="tel:+38761563383">+387 61 563 383</a>', { className: 'haan-pop' })
+    .openPopup();
+
+  L.tooltip({ permanent: true, direction: 'top', offset: [0, -46], className: 'haan-label' })
+    .setLatLng(shop).setContent('HAAN Professional').addTo(map);
+
+  // Enable scroll zoom only after click, so page scroll isn't hijacked
+  map.on('click', function () { map.scrollWheelZoom.enable(); });
+  map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+</script>
+</body>
+</html>
